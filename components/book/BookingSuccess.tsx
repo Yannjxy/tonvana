@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { siteConfig } from "@/lib/config/site";
+import { CONTACT, SERVICES } from "@/lib/config/constants";
 
 export default function BookingSuccess() {
   return (
@@ -21,11 +23,15 @@ export default function BookingSuccess() {
         </p>
 
         <p className="mt-4 leading-7 text-stone-600">
-          We'll review your request and contact you within
+          We'll review your request and contact you{" "}
           <span className="font-semibold text-stone-900">
-            {" "}24 hours
+            {SERVICES.responseTime.toLowerCase()}
           </span>{" "}
           to confirm your appointment.
+        </p>
+
+        <p className="mt-3 text-sm leading-6 text-stone-600">
+          {CONTACT.serviceHours.confirmation}
         </p>
 
         {/* Divider */}
@@ -56,7 +62,7 @@ export default function BookingSuccess() {
               </div>
 
               <p className="text-stone-700">
-                We'll contact you to confirm the appointment.
+                We'll contact you by email to confirm the appointment.
               </p>
             </div>
 
@@ -66,7 +72,7 @@ export default function BookingSuccess() {
               </div>
 
               <p className="text-stone-700">
-                We'll arrive on the scheduled date and provide professional service.
+                We'll arrive on the confirmed date and provide professional service.
               </p>
             </div>
 
@@ -78,21 +84,35 @@ export default function BookingSuccess() {
         <div className="mt-12 rounded-2xl bg-stone-100 p-6">
 
           <p className="text-sm uppercase tracking-[0.3em] text-stone-500">
-            Need Immediate Assistance?
+            Questions About Your Booking?
+          </p>
+
+          <p className="mt-4 text-sm font-medium text-stone-600">
+            Text Us
           </p>
 
           <a
-            href="tel:4317288688"
-            className="mt-3 block text-4xl font-bold text-[#D4AF37] hover:underline"
+            href={siteConfig.phoneHref}
+            className="mt-2 block text-4xl font-bold text-[#D4AF37] hover:underline"
           >
-            431-728-8688
+            {siteConfig.phone}
           </a>
 
-          <p className="mt-3 text-sm leading-6 text-stone-600">
-            Tuesday – Saturday
-            <br />
-            9:00 AM – 5:00 PM
-          </p>
+          <div className="mt-6 border-t border-stone-200 pt-5">
+
+            <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+              {CONTACT.serviceHours.title}
+            </p>
+
+            <p className="mt-2 font-semibold text-stone-900">
+              {CONTACT.serviceHours.schedule}
+            </p>
+
+            <p className="mt-2 text-sm leading-6 text-stone-600">
+              {CONTACT.serviceHours.description}
+            </p>
+
+          </div>
 
         </div>
 

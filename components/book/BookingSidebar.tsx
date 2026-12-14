@@ -1,3 +1,7 @@
+import { siteConfig } from "@/lib/config/site";
+import { CONTACT, SERVICES } from "@/lib/config/constants";
+import { MessageSquare } from "lucide-react";
+
 export default function BookingSidebar() {
   return (
     <aside className="rounded-3xl bg-white p-8 shadow-2xl">
@@ -82,15 +86,15 @@ export default function BookingSidebar() {
 
         <div>
           <p className="text-xs uppercase tracking-[0.35em] text-stone-500">
-            Business Hours
+            {CONTACT.serviceHours.title}
           </p>
 
           <p className="mt-2 text-lg font-semibold text-stone-900">
-            Tuesday – Saturday
+            {CONTACT.serviceHours.schedule}
           </p>
 
-          <p className="text-stone-600">
-            9:00 AM – 5:00 PM
+          <p className="mt-2 text-sm leading-6 text-stone-600">
+            {CONTACT.serviceHours.description}
           </p>
         </div>
 
@@ -100,7 +104,7 @@ export default function BookingSidebar() {
           </p>
 
           <p className="mt-2 text-lg font-semibold text-stone-900">
-            Within 24 Hours
+            {SERVICES.responseTime}
           </p>
 
           <p className="text-stone-600">
@@ -110,19 +114,19 @@ export default function BookingSidebar() {
 
         <div>
           <p className="text-xs uppercase tracking-[0.35em] text-stone-500">
-            Call Directly
+            Text Us
           </p>
 
           <a
-            href="tel:4317288688"
+            href={siteConfig.phoneHref}
             className="mt-2 block text-4xl font-bold text-[#D4AF37] transition hover:underline"
           >
-            431-728-8688
+            {siteConfig.phone}
           </a>
 
           <p className="mt-3 text-sm leading-6 text-stone-600">
             Questions before booking?
-            Feel free to call us during business hours.
+            Feel free to send us a text message.
           </p>
         </div>
 
@@ -156,14 +160,15 @@ export default function BookingSidebar() {
       <div className="mt-10">
 
         <p className="mb-4 text-center text-sm text-stone-600">
-          Need immediate assistance?
+          Have a question about our services?
         </p>
 
         <a
-          href="tel:4317288688"
-          className="inline-flex w-full items-center justify-center rounded-xl bg-[#D4AF37] px-8 py-4 text-lg font-semibold text-white transition hover:bg-[#C19A2B]"
+          href={siteConfig.phoneHref}
+          className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#D4AF37] px-8 py-4 text-lg font-semibold text-white transition hover:bg-[#C19A2B]"
         >
-          📞 Call Now
+          <MessageSquare size={20} />
+          Send a Text Message
         </a>
 
       </div>

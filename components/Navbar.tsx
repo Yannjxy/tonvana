@@ -41,7 +41,7 @@ export default function Navbar() {
             href={siteConfig.phoneHref}
             className="transition-colors hover:text-[var(--brand-gold)]"
           >
-            Contact
+            Text Us
           </a>
 
           <Link
@@ -90,7 +90,7 @@ export default function Navbar() {
             className="block border-t border-stone-200 px-6 py-5 transition-colors hover:bg-stone-50"
           >
             <div className="text-xs uppercase tracking-[0.2em] text-stone-500">
-              Call
+              Text Message
             </div>
 
             <div className="mt-1 text-lg font-semibold text-stone-900">

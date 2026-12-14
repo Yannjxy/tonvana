@@ -15,16 +15,13 @@ export const SERVICES = {
 };
 
 export const CONTACT = {
-  businessHours: {
-    weekdays: "Monday – Friday",
-    saturday: "Saturday",
-    sunday: "Sunday",
-  },
-
-  officeHours: {
-    weekdays: "9:00 AM – 6:00 PM",
-    saturday: "By Appointment",
-    sunday: "Closed",
+  serviceHours: {
+    title: "Service Hours",
+    schedule: "By Appointment Only",
+    description:
+      "All services are scheduled in advance and subject to availability.",
+    confirmation:
+      "All appointments are subject to email confirmation.",
   },
 };
 

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { siteConfig } from "@/lib/config/site";
+import { CONTACT } from "@/lib/config/constants";
 
 export default function BookingFooter() {
   return (
@@ -34,35 +36,45 @@ export default function BookingFooter() {
           <div className="mt-5 space-y-3 text-stone-300">
 
             <p>
-              📞 431-728-8688
+              <a
+                href={siteConfig.phoneHref}
+                className="transition-colors hover:text-[#D4AF37]"
+              >
+                Text: {siteConfig.phone}
+              </a>
             </p>
 
             <p>
-              ✉ info@tonvana.com
+              <a
+                href={siteConfig.emailHref}
+                className="transition-colors hover:text-[#D4AF37]"
+              >
+                ✉ {siteConfig.email}
+              </a>
             </p>
 
             <p>
-              Winnipeg, Manitoba
+              {siteConfig.city}, {siteConfig.province}
             </p>
 
           </div>
         </div>
 
-        {/* Business */}
+        {/* Service Hours */}
         <div>
 
           <h4 className="text-lg font-semibold">
-            Business Hours
+            {CONTACT.serviceHours.title}
           </h4>
 
           <div className="mt-5 space-y-3 text-stone-300">
 
             <p>
-              Tuesday – Saturday
+              {CONTACT.serviceHours.schedule}
             </p>
 
-            <p>
-              9:00 AM – 5:00 PM
+            <p className="leading-7">
+              {CONTACT.serviceHours.description}
             </p>
 
             <Link

@@ -8,7 +8,7 @@ export const siteConfig = {
 
   // Contact
   phone: "431-728-8688",
-  phoneHref: "tel:4317288688",
+  phoneHref: "sms:+14317288688",
 
   email: "info@tonvana.com",
   emailHref: "mailto:info@tonvana.com",

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { siteConfig } from "@/lib/config/site";
+import { CONTACT, SERVICES } from "@/lib/config/constants";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -41,7 +43,7 @@ export async function POST(request: Request) {
 
     const { data, error } = await resend.emails.send({
       from: "Tonvana <info@tonvana.com>",
-      to: "chrisyanjia@gmail.com",
+      to: "info@tonvana.com",
       replyTo: email,
       subject: `🎹 New Booking Request - ${fullName}`,
       html: `
@@ -129,9 +131,14 @@ export async function POST(request: Request) {
         </p>
 
         <p>
-          We will contact you within
-          <strong>24 hours</strong>
+          We will contact you
+          <strong>${SERVICES.responseTime.toLowerCase()}</strong>
           to confirm your appointment.
+        </p>
+
+        <p>
+          Please note that your preferred date is a request only.
+          ${CONTACT.serviceHours.confirmation}
         </p>
 
         <hr>
@@ -146,18 +153,42 @@ export async function POST(request: Request) {
 
         <hr>
 
-        <h2>Business Hours</h2>
+        <h2>${CONTACT.serviceHours.title}</h2>
 
         <p>
-          Tuesday – Saturday<br>
-          9:00 AM – 5:00 PM
+          <strong>${CONTACT.serviceHours.schedule}</strong>
         </p>
 
-        <h2>Need Immediate Assistance?</h2>
+        <p>
+          ${CONTACT.serviceHours.description}
+        </p>
+
+        <h2>Questions About Your Booking?</h2>
 
         <p>
-          Phone:
-          <strong>431-728-8688</strong>
+          If you have any questions about your booking
+          or our services, feel free to contact us by
+          text message or email.
+        </p>
+
+        <p>
+          <strong>Text Message:</strong>
+          <a
+            href="${siteConfig.phoneHref}"
+            style="color:#B58A2B;text-decoration:none;"
+          >
+            <strong>${siteConfig.phone}</strong>
+          </a>
+        </p>
+
+        <p>
+          <strong>Email:</strong>
+          <a
+            href="${siteConfig.emailHref}"
+            style="color:#B58A2B;text-decoration:none;"
+          >
+            ${siteConfig.email}
+          </a>
         </p>
 
         <br>
@@ -167,8 +198,8 @@ export async function POST(request: Request) {
         </p>
 
         <p>
-          <strong>Tonvana</strong><br>
-          Professional Piano Tuning & Instrument Care
+          <strong>${siteConfig.name}</strong><br>
+          ${siteConfig.slogan}
         </p>
 
       </div>

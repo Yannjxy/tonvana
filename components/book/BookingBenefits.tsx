@@ -1,3 +1,5 @@
+import { siteConfig } from "@/lib/config/site";
+
 export default function BookingBenefits() {
   return (
     <div className="rounded-3xl border border-stone-200 bg-white p-8 shadow-lg">
@@ -70,19 +72,19 @@ export default function BookingBenefits() {
       <div className="mt-10 rounded-2xl bg-[#C7A15A] p-6 text-white">
 
         <h4 className="text-lg font-semibold">
-          Need Immediate Assistance?
+          Have a Question?
         </h4>
 
         <p className="mt-2 text-sm leading-6">
-          If your request is urgent, feel free to call us
-          directly during business hours.
+          If you have any questions about our services or
+          your booking, feel free to send us a text message.
         </p>
 
         <a
-          href="tel:4317288688"
+          href={siteConfig.phoneHref}
           className="mt-4 block text-2xl font-bold hover:underline"
         >
-          431-728-8688
+          Text: {siteConfig.phone}
         </a>
 
       </div>

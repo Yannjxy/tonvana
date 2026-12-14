@@ -14,7 +14,7 @@ import {
   Clock3,
   MapPin,
   Wrench,
-  Phone,
+  CalendarDays,
 } from "lucide-react";
 
 export default function Technician() {
@@ -88,11 +88,12 @@ export default function Technician() {
 
           <InfoCard
             icon={Clock3}
-            title="Business Hours"
+            title={CONTACT.serviceHours.title}
           >
-            {CONTACT.businessHours.weekdays}
+            {CONTACT.serviceHours.schedule}
             <br />
-            {CONTACT.officeHours.weekdays}
+            <br />
+            {CONTACT.serviceHours.description}
           </InfoCard>
 
           <InfoCard
@@ -106,7 +107,7 @@ export default function Technician() {
 
           <InfoCard
             dark
-            icon={Phone}
+            icon={CalendarDays}
             title="Need Service?"
           >
             Schedule your appointment online today.

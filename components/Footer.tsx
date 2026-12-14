@@ -33,7 +33,7 @@ export default function Footer() {
               href={siteConfig.phoneHref}
               className="transition-colors hover:text-[var(--brand-gold)]"
             >
-              {siteConfig.phone}
+              Text: {siteConfig.phone}
             </a>
           </p>
 
