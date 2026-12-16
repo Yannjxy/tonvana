@@ -1,37 +1,107 @@
 import { businessConfig } from "@/lib/config/business";
+import { siteConfig } from "@/lib/config/site";
+import { seoConfig } from "@/lib/config/seo";
 
 export default function StructuredData() {
+  const businessId = `${siteConfig.url}/#business`;
+
+  const areaServed = siteConfig.serviceArea.map((city) => ({
+    "@type": "AdministrativeArea",
+    name: `${city}, ${siteConfig.province}, ${siteConfig.country}`,
+  }));
+
+  const services = [
+    "Piano Tuning",
+    "Upright Piano Tuning",
+    "Grand Piano Tuning",
+    "Piano Repair",
+    "Piano Regulation",
+    "Piano Maintenance",
+  ];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
 
-    name: businessConfig.name,
+    "@id": businessId,
 
-    description: businessConfig.description,
+    name: siteConfig.name,
 
-    url: businessConfig.url,
+    description: seoConfig.description,
+
+    url: siteConfig.url,
 
     logo: businessConfig.logo,
 
-    email: businessConfig.email,
+    image: new URL(
+      seoConfig.openGraphImage,
+      siteConfig.url
+    ).toString(),
 
-    telephone: businessConfig.telephone,
+    email: siteConfig.email,
 
     priceRange: businessConfig.priceRange,
 
-    areaServed: businessConfig.areaServed,
+    currenciesAccepted: "CAD",
+
+    areaServed,
 
     address: {
       "@type": "PostalAddress",
 
-      addressLocality:
-        businessConfig.address.addressLocality,
+      addressLocality: siteConfig.city,
 
-      addressRegion:
-        businessConfig.address.addressRegion,
+      addressRegion: siteConfig.province,
 
-      addressCountry:
-        businessConfig.address.addressCountry,
+      addressCountry: "CA",
+    },
+
+    contactPoint: {
+      "@type": "ContactPoint",
+
+      contactType: "Customer Service and Booking",
+
+      email: siteConfig.email,
+
+      url: `${siteConfig.url}/book`,
+    },
+
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+
+      name: "Professional Piano Services",
+
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+
+        itemOffered: {
+          "@type": "Service",
+
+          name: service,
+
+          serviceType: service,
+
+          provider: {
+            "@id": businessId,
+          },
+
+          areaServed,
+
+          availableChannel: {
+            "@type": "ServiceChannel",
+
+            serviceUrl: `${siteConfig.url}/book`,
+
+            serviceSmsNumber: {
+              "@type": "ContactPoint",
+
+              telephone: siteConfig.phoneHref.replace("sms:", ""),
+
+              contactType: "SMS Booking Inquiries",
+            },
+          },
+        },
+      })),
     },
   };
 
@@ -39,7 +109,10 @@ export default function StructuredData() {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(jsonLd),
+        __html: JSON.stringify(jsonLd).replace(
+          /</g,
+          "\\u003c"
+        ),
       }}
     />
   );

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MapPin, MessageSquare } from "lucide-react";
 
 import Container from "@/components/ui/Container";
 import BrandLabel from "@/components/ui/BrandLabel";
@@ -15,7 +16,7 @@ export default function Hero() {
 
       <Image
         src={assets.hero}
-        alt={`${siteConfig.name} Professional Piano Tuning`}
+        alt=""
         fill
         priority
         sizes="100vw"
@@ -63,12 +64,12 @@ export default function Hero() {
 
             <br />
 
-            Tuning &
+            Tuning in
 
             <br />
 
             <span className="text-[var(--brand-gold)]">
-              Instrument Care
+              {siteConfig.city}
             </span>
           </h1>
 
@@ -83,9 +84,12 @@ export default function Hero() {
               text-white/90
             "
           >
-            Reliable tuning, regulation, maintenance and repair
-            for homes, studios, churches and schools throughout{" "}
-            {siteConfig.city} and surrounding communities.
+            Looking for a piano tuner in {siteConfig.city}?
+            Tonvana provides professional on-site piano tuning,
+            repair, regulation and maintenance for upright
+            and grand pianos in homes, studios, churches
+            and schools throughout {siteConfig.city} and
+            surrounding communities.
           </p>
 
           {/* Contact */}
@@ -102,22 +106,27 @@ export default function Hero() {
             "
           >
             <div className="flex items-center gap-2">
-              <span className="text-[var(--brand-gold)]">
-                📍
-              </span>
+              <MapPin
+                size={20}
+                className="text-[var(--brand-gold)]"
+              />
 
               {siteConfig.city}, {siteConfig.province}
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="text-[var(--brand-gold)]">
-                ☎
-              </span>
+            <a
+              href={siteConfig.phoneHref}
+              className="flex items-center gap-2 transition-colors hover:text-[var(--brand-gold)]"
+            >
+              <MessageSquare
+                size={20}
+                className="text-[var(--brand-gold)]"
+              />
 
-              <span className="font-semibold text-white">
-                {siteConfig.phone}
+              <span className="font-semibold">
+                Text: {siteConfig.phone}
               </span>
-            </div>
+            </a>
           </div>
 
           {/* Buttons */}

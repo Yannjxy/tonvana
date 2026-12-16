@@ -27,8 +27,6 @@ export const metadata: Metadata = {
 
   description: seoConfig.description,
 
-  keywords: seoConfig.keywords,
-
   authors: [
     {
       name: seoConfig.author,
@@ -39,10 +37,6 @@ export const metadata: Metadata = {
 
   publisher: siteConfig.name,
 
-  alternates: {
-    canonical: "/",
-  },
-
   robots: {
     index: true,
     follow: true,
@@ -51,7 +45,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_CA",
-    url: siteConfig.url,
     siteName: siteConfig.name,
     title: seoConfig.title,
     description: seoConfig.description,

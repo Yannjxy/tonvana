@@ -2,25 +2,33 @@ import { siteConfig } from "./site";
 import { assets } from "./assets";
 
 export const seoConfig = {
-  title: `${siteConfig.name} | Professional Piano Tuning in ${siteConfig.city}`,
+  // Primary SEO Title
+  title: `${siteConfig.city} Piano Tuner – Piano Tuning & Repair | ${siteConfig.name}`,
 
-  description: `${siteConfig.slogan}. Professional piano tuning, regulation, repair and maintenance throughout ${siteConfig.city} and surrounding communities.`,
+  // Meta Description
+  description: `Professional piano tuning, repair, regulation and maintenance in ${siteConfig.city}, ${siteConfig.province}. On-site service for upright and grand pianos. Book with ${siteConfig.name}.`,
 
+  // Target Keywords
   keywords: [
-  `Piano Tuning ${siteConfig.city}`,
-  `Piano Technician ${siteConfig.city}`,
-  `Piano Repair ${siteConfig.city}`,
-  "Piano Regulation",
-  "Grand Piano Tuning",
-  "Upright Piano Tuning",
-  `Piano Maintenance ${siteConfig.city}`,
-  siteConfig.name,
-],
+    `${siteConfig.city} Piano Tuner`,
+    `Piano Tuner ${siteConfig.city}`,
+    `Piano Tuning ${siteConfig.city}`,
+    `Piano Repair ${siteConfig.city}`,
+    `Piano Technician ${siteConfig.city}`,
+    `Piano Maintenance ${siteConfig.city}`,
+    `Piano Regulation ${siteConfig.city}`,
+    `Grand Piano Tuning ${siteConfig.city}`,
+    `Upright Piano Tuning ${siteConfig.city}`,
+    `Piano Tuning ${siteConfig.province}`,
+    siteConfig.name,
+  ],
 
+  // Author Information
   author: siteConfig.name,
 
   creator: siteConfig.name,
 
+  // Social Sharing
   openGraphImage: assets.ogImage,
 
   twitterCard: "summary_large_image" as const,
