@@ -10,8 +10,8 @@ export const siteConfig = {
   phone: "431-728-8688",
   phoneHref: "sms:+14317288688",
 
-  email: "info@tonvana.com",
-  emailHref: "mailto:info@tonvana.com",
+  email: "Email Tonvana",
+  emailHref: "mailto:tonvanacom@gmail.com",
 
   // Location
   city: "Winnipeg",
